@@ -14,31 +14,13 @@ if(!defined('ABSPATH')){
     die;
 }
 
+define('KOSPROPERTY_PATH', plugin_dir_path(__FILE__));
+
+if(!class_exists('kosPropertyCpt')){
+    require KOSPROPERTY_PATH . 'inc/cpt.php';
+}
+
 class kosproperty {
-
-    public function register(){
-        add_action('init', [$this, 'custom_post_type']);
-    }
-
-    public function custom_post_type(){
-        register_post_type('property',
-        array(
-            'public' => true,
-            'has_archive' => true,
-            'rewrite' => array('slug' => 'properties'),
-            'label' => 'Property',
-            'supports' => array('title', 'editor', 'thumbnail')
-        ));
-        register_post_type('agent',
-        array(
-            'public' => true,
-            'has_archive' => true,
-            'rewrite' => array('slug' => 'agents'),
-            'label' => 'Agents',
-            'supports' => array('title', 'editor', 'thumbnail'),
-            'show_in_rest' =>true
-        ));
-    }
 
     static function activation(){
         flush_rewrite_rules();
@@ -52,8 +34,6 @@ class kosproperty {
 if(class_exists('kosproperty')){
 
     $kosproperty = new kosproperty();
-    $kosproperty->register();
-
 }
 
 register_activation_hook(__FILE__, array($kosproperty, 'activation') );
