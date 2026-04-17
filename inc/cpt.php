@@ -5,6 +5,112 @@ if(!class_exists('kosPropertyCpt')){
     class kosPropertyCpt{
         public function register(){
             add_action('init', [$this, 'custom_post_type']);
+    
+            add_action('add_meta_boxes', [$this, 'add_meta_box_property']);
+            add_action('save_post', [$this, 'save_metabox'], 10, 2);
+        }
+
+        public function add_meta_box_property(){
+            add_meta_box(
+                'kosproperty_settings',
+                'Property Settings',
+                [$this, 'metabox_property_html'],
+                'property',
+                'normal',
+                'default'
+            );
+        }
+
+        public function save_metabox($post_id, $post){
+
+            if(!isset($_POST['_kosproperty']) || !wp_verify_nonce($_POST['_kosproperty'], 'kospropertyfields')){
+                return $post_id;
+            }
+
+            if(defined('DOING_AUTOSAVE') && DOING_AUTOSAVE){
+                return $post_id;
+            }
+
+            if(($post->post_type) != 'property'){
+                return $post_id;
+            }
+
+            $post_id = get_post_type_object($post->post_type);
+            if(!current_user_can($post_type->cap->edit_post,$post_id)){
+                return $post_id;
+            }
+
+            if(is_null($_POST['kosproperty_price'])){
+                delete_post_meta($post_id, 'kosproperty_price');
+            } else {
+                update_post_meta($post_id, 'kosproperty_price', sanitize_text_field(intval($_POST['kosproperty_price'])));
+            }
+
+            if(is_null($_POST['kosproperty_period'])){
+                delete_post_meta($post_id, 'kosproperty_period');
+            } else {
+                update_post_meta($post_id, 'kosproperty_period', sanitize_text_field($_POST['kosproperty_period']));
+            }
+
+            if(is_null($_POST['kosproperty_type'])){
+                delete_post_meta($post_id, 'kosproperty_type');
+            } else {
+                update_post_meta($post_id, 'kosproperty_type', sanitize_text_field($_POST['kosproperty_type']));
+            }
+
+            if(is_null($_POST['kosproperty_agent'])){
+                delete_post_meta($post_id, 'kosproperty_agent');
+            } else {
+                update_post_meta($post_id, 'kosproperty_agent', sanitize_text_field($_POST['kosproperty_agent']));
+            }
+
+            return $post_id;
+
+        }
+
+        public function metabox_property_html($post){
+            $price = get_post_meta($post->ID, 'kosproperty_price', true);
+            $period = get_post_meta($post->ID, 'kosproperty_period', true);
+            $type = get_post_meta($post->ID, 'kosproperty_type', true);
+            $agent_meta = get_post_meta($post->ID, 'kosproperty_agent', true);
+
+            wp_nonce_field('kospropertyfields', '_kosproperty');
+
+            echo '
+            <p>
+                <label for="kosproperty_price">Price</label>
+                <input type="number" id="kosproperty_price" name="kosproperty_price" value="'.esc_html($price).'">
+            </p>
+            <p>
+                <label for="kosproperty_period">Period</label>
+                <input type="text" id="kosproperty_period" name="kosproperty_period" value="'.esc_html($period).'">
+            </p>
+            <p>
+                <label for="kosproperty_type">Type</label>
+                <select id="kosproperty_type" name="kosproperty_type">
+                    <option value="">Select Type</option>
+                    <option value="sale" '.selected('sale',$type, false).'>For Sale</option>
+                    <option value="rent" '.selected('rent',$type, false).'>For Rent</option>
+                    <option value="sold" '.selected('sold',$type, false).'>Sold</option>
+                </select>
+            </p>
+            ';
+
+            $agents = get_posts(array('post_type'=>'agent','numberposts'=>-1));
+            
+            if($agents){
+                echo '<p>
+                <label for="kosproperty_agent">Agent</label>
+                <select id="kosproperty_agent" name="kosproperty_agent">
+                <option value="">Select Agent</option>';
+                
+                foreach($agents as $agent){ ?>
+                    <option value="<?php echo esc_html($agent->ID); ?>" <?php if($agent->ID == $agent_meta){echo 'selected'; } ?>><?php echo esc_html($agent->post_title) ?></option>
+                <?php }
+
+                echo '</select>
+                </p>';
+            }
         }
 
         public function custom_post_type(){
