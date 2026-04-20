@@ -78,20 +78,20 @@ if(!class_exists('kosPropertyCpt')){
 
             echo '
             <p>
-                <label for="kosproperty_price">Price</label>
+                <label for="kosproperty_price">'.esc_html__('Price','kosproperty').'</label>
                 <input type="number" id="kosproperty_price" name="kosproperty_price" value="'.esc_html($price).'">
             </p>
             <p>
-                <label for="kosproperty_period">Period</label>
+                <label for="kosproperty_period">'.esc_html__('Period','kosproperty').'</label>
                 <input type="text" id="kosproperty_period" name="kosproperty_period" value="'.esc_html($period).'">
             </p>
             <p>
-                <label for="kosproperty_type">Type</label>
+                <label for="kosproperty_type">'.esc_html__('Type','kosproperty').'</label>
                 <select id="kosproperty_type" name="kosproperty_type">
                     <option value="">Select Type</option>
-                    <option value="sale" '.selected('sale',$type, false).'>For Sale</option>
-                    <option value="rent" '.selected('rent',$type, false).'>For Rent</option>
-                    <option value="sold" '.selected('sold',$type, false).'>Sold</option>
+                    <option value="sale" '.selected('sale',$type, false).'>'.esc_html__('For Sale','kosproperty').'</option>
+                    <option value="rent" '.selected('rent',$type, false).'>'.esc_html__('For Rent','kosproperty').'</option>
+                    <option value="sold" '.selected('sold',$type, false).'>'.esc_html__('Sold','kosproperty').'</option>
                 </select>
             </p>
             ';
@@ -100,9 +100,9 @@ if(!class_exists('kosPropertyCpt')){
             
             if($agents){
                 echo '<p>
-                <label for="kosproperty_agent">Agent</label>
+                <label for="kosproperty_agent">'.esc_html__('Agents','kosproperty').'</label>
                 <select id="kosproperty_agent" name="kosproperty_agent">
-                <option value="">Select Agent</option>';
+                <option value="">'.esc_html__('Select Agent','kosproperty').'</option>';
                 
                 foreach($agents as $agent){ ?>
                     <option value="<?php echo esc_html($agent->ID); ?>" <?php if($agent->ID == $agent_meta){echo 'selected'; } ?>><?php echo esc_html($agent->post_title) ?></option>
@@ -119,7 +119,7 @@ if(!class_exists('kosPropertyCpt')){
                 'public' => true,
                 'has_archive' => true,
                 'rewrite' => array('slug' => 'properties'),
-                'label' => 'Property',
+                'label' => esc_html__('Property','kosproperty'),
                 'supports' => array('title', 'editor', 'thumbnail')
             ));
             register_post_type('agent',
@@ -127,7 +127,7 @@ if(!class_exists('kosPropertyCpt')){
                 'public' => true,
                 'has_archive' => true,
                 'rewrite' => array('slug' => 'agents'),
-                'label' => 'Agents',
+                'label' => esc_html__('Agents','kosproperty'),
                 'supports' => array('title', 'editor', 'thumbnail'),
                 'show_in_rest' =>true
             ));

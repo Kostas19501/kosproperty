@@ -8,6 +8,7 @@ Author: KOSTASV
 Author URI: https://geniuscourses.com/
 Licence: GLPv2 or later
 Text Domain: kosproperty
+Domain Path: /lang
 */
 
 if(!defined('ABSPATH')){
@@ -20,11 +21,17 @@ if(!class_exists('kosPropertyCpt')){
     require KOSPROPERTY_PATH . 'inc/cpt.php';
 }
 
-class kosproperty {
+class kosProperty {
 
     function register(){
         add_action('admin_enqueue_scripts',[$this, 'enqueue_admin']);
         add_action('wp_enqueue_scripts',[$this, 'enqueue_front']);
+        
+        add_action('plugins_loaded',[$this, 'load_text_domain']);
+    }
+
+    function load_text_domain(){
+        load_plugin_textdomain('kosproperty', false, dirname(plugin_basename(__FILE__)).'/lang');
     }
 
     public function enqueue_admin(){
@@ -46,9 +53,9 @@ class kosproperty {
     }
 }
 
-if(class_exists('kosproperty')){
+if(class_exists('kosProperty')){
 
-    $kosproperty = new kosproperty();
+    $kosproperty = new kosProperty();
     $kosproperty->register();
 }
 
