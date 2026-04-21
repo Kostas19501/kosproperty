@@ -18,7 +18,15 @@ if(!defined('ABSPATH')){
 define('KOSPROPERTY_PATH', plugin_dir_path(__FILE__));
 
 if(!class_exists('kosPropertyCpt')){
-    require KOSPROPERTY_PATH . 'inc/cpt.php';
+    require KOSPROPERTY_PATH . 'inc/class-kospropertycpt.php';
+}
+
+if(!class_exists('Gamajo_Template_Loader')){
+    require KOSPROPERTY_PATH . 'inc/class-gamajo-template-loader.php';
+}
+
+if(!class_exists('kosProperty_Template_Loader')){
+    require KOSPROPERTY_PATH . 'inc/class-kosproperty-template-loader.php';
 }
 
 class kosProperty {
