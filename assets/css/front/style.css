@@ -1,0 +1,21 @@
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.archive_property {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+article.property .property_info span {
+    display: block;
+}
+
+article.property {
+    background-color: #b6c8fa;
+    padding: 40px;
+    width: 30%;
+}
