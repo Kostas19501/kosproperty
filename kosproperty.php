@@ -28,6 +28,7 @@ if(!class_exists('Gamajo_Template_Loader')){
 require KOSPROPERTY_PATH . 'inc/class-kosproperty-template-loader.php';
 require KOSPROPERTY_PATH . 'inc/class-kosproperty-shortcodes.php';
 require KOSPROPERTY_PATH . 'inc/class-kosproperty-filter-widget.php';
+require KOSPROPERTY_PATH . 'inc/class-kosproperty-elementor.php';
 
 
 class kosProperty {
