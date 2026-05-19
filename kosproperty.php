@@ -27,6 +27,7 @@ if(!class_exists('Gamajo_Template_Loader')){
 
 require KOSPROPERTY_PATH . 'inc/class-kosproperty-template-loader.php';
 require KOSPROPERTY_PATH . 'inc/class-kosproperty-shortcodes.php';
+require KOSPROPERTY_PATH . 'inc/class-kosproperty-filter-widget.php';
 
 
 class kosProperty {
@@ -36,6 +37,12 @@ class kosProperty {
         add_action('wp_enqueue_scripts',[$this, 'enqueue_front']);
         
         add_action('plugins_loaded',[$this, 'load_text_domain']);
+
+        add_action('widgets_init',[$this,'register_widget']);
+    }
+
+    public function register_widget(){
+        register_widget('kosproperty_filter_widget');
     }
 
     public function get_terms_hierarchical($tax_name,$current_term){
