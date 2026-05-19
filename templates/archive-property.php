@@ -36,6 +36,20 @@ get_header(); ?>
             ));
         }
 
+        if(isset($_POST['kosproperty_property-type']) && $_POST['kosproperty_property-type'] != ''){
+            array_push($args['tax_query'],array(
+                'taxonomy' => 'property-type',
+                'terms' => $_POST['kosproperty_property-type'],
+            ));
+        }
+
+        if(isset($_POST['kosproperty_location']) && $_POST['kosproperty_location'] != ''){
+            array_push($args['tax_query'],array(
+                'taxonomy' => 'location',
+                'terms' => $_POST['kosproperty_location'],
+            ));
+        }
+
         $properties = new WP_Query($args);
 
         if( $properties->have_posts()){
