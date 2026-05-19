@@ -25,9 +25,9 @@ if(!class_exists('Gamajo_Template_Loader')){
     require KOSPROPERTY_PATH . 'inc/class-gamajo-template-loader.php';
 }
 
-if(!class_exists('kosProperty_Template_Loader')){
-    require KOSPROPERTY_PATH . 'inc/class-kosproperty-template-loader.php';
-}
+require KOSPROPERTY_PATH . 'inc/class-kosproperty-template-loader.php';
+require KOSPROPERTY_PATH . 'inc/class-kosproperty-shortcodes.php';
+
 
 class kosProperty {
 
