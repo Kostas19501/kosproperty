@@ -1,6 +1,11 @@
 <div class="wrapper filter_form">
     <?php $kosProperty = new kosProperty(); ?>
 
+    <?php $options = get_option('kosproperty_settings_options');
+    
+    if(isset($options['filter_title'])){ echo esc_html($options['filter_title']); }
+    
+    ?>
 
     <form method="post" action="<?php get_post_type_archive_link('property'); ?>">
         <select name="kosproperty_location">
