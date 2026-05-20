@@ -21,11 +21,11 @@ get_header(); ?>
                 $price = esc_html(get_post_meta(get_the_ID(),'kosproperty_price', true));
                 
                 //Location
-                $ale_location = '';
+                $kos_location = '';
                 $locations = get_the_terms(get_the_ID(),'location');
 
                 foreach($locations as $location){
-                    $ale_location.= " ".$location->name;
+                    $kos_location.= " ".$location->name;
                 }
 
                 //Agents

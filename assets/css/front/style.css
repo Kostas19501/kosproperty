@@ -26,3 +26,23 @@
 article.property .property_info span {
     display: block;
 }
+
+#add_property p {
+    margin-bottom: 20px;
+}
+
+#add_property label {
+    display: block;
+}
+
+#add_property input,
+#add_property textarea,
+#add_property select {
+    width: 50%;
+}
+
+.list .property {
+    margin-bottom: 20px;
+    background: #FFF;
+    padding: 30px;
+}
