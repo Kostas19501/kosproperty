@@ -18,7 +18,7 @@ class kosProperty_Template_Loader extends Gamajo_Template_Loader {
         $this->templates = array(
             'tpl/template-addproperty.php' => 'Add Property',
             'tpl/template-listproperty.php' => 'List Personal Properties',
-            // 'tpl/template-wishlist.php' => 'Template Wishlist',
+            'tpl/template-wishlist.php' => 'Template Wishlist',
         );
         add_filter('theme_page_templates',[$this,'custom_template']);
         add_filter('template_include', [$this,'load_template']);

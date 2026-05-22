@@ -35,3 +35,29 @@
         ?> </span>
     </div>
     <a href="<?php the_permalink(); ?>">Open This Property</a><br>
+
+    <?php if(is_user_logged_in()){ 
+        $property_id = get_the_ID();
+        $user_id = get_current_user_id();
+        $wishlist = new kosPropoerty_Wishlist();
+        
+        if($wishlist->kosproperty_in_wishlist($user_id, $property_id)){ 
+            if(is_page_template('tpl/template-wishlist.php')){?>
+                <a href="<?php echo admin_url('admin-ajax.php'); ?>" class="kosproperty_remove_property" data-property-id="<?php echo $property_id; ?>" data-user-id="<?php echo  $user_id; ?>">Remove From Wishlist</a>
+            <?php } else {
+                esc_html_e('Already Added');
+            }
+           
+        } else { ?>
+            <form action="<?php echo admin_url('admin-ajax.php') ?>" method="post" id="kosproperty_add_to_wishlist_form_<?php echo $property_id; ?>">
+                <input type="hidden" name="kos_user_id" value="<?php echo esc_attr($user_id); ?>" >
+                <input type="hidden" name="kos_property_id" value="<?php echo esc_attr($property_id); ?>" >
+                <input type="hidden" name="action" value="kosproperty_add_wishlist" >
+            </form>
+            <a href="#" data-property-id="<?php echo $property_id; ?>" class="kosproperty_add_to_wishlist">Add to Wishlist</a>
+            <span class="succesfull_added" style="display:none;">Added to Wishlist</span>
+        <?php } ?>
+        
+    <?php } ?>
+    
+</article>

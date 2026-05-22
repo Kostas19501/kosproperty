@@ -20,7 +20,6 @@ define('KOSPROPERTY_PATH', plugin_dir_path(__FILE__));
 if(!class_exists('kosPropertyCpt')){
     require KOSPROPERTY_PATH . 'inc/class-kospropertycpt.php';
 }
-
 if(!class_exists('Gamajo_Template_Loader')){
     require KOSPROPERTY_PATH . 'inc/class-gamajo-template-loader.php';
 }
@@ -30,7 +29,7 @@ require KOSPROPERTY_PATH . 'inc/class-kosproperty-shortcodes.php';
 require KOSPROPERTY_PATH . 'inc/class-kosproperty-filter-widget.php';
 require KOSPROPERTY_PATH . 'inc/class-kosproperty-elementor.php';
 require KOSPROPERTY_PATH . 'inc/class-kosproperty-bookingform.php';
-
+require KOSPROPERTY_PATH . 'inc/class-kosproperty-wishlist.php';
 
 class kosProperty {
 
@@ -43,7 +42,6 @@ class kosProperty {
         add_action('widgets_init',[$this,'register_widget']);
 
         add_action('admin_menu',[$this,'add_menu_item']);
-
         add_filter('plugin_action_links_'.plugin_basename(__FILE__),[$this,'add_plugin_setting_link']);
 
         add_action('admin_init',[$this, 'settings_init']);
@@ -152,17 +150,16 @@ class kosProperty {
     public function enqueue_front(){
         wp_enqueue_style('kosproperty_style', plugins_url('/assets/css/front/style.css', __FILE__));
         wp_enqueue_script('kosproperty_script', plugins_url('/assets/js/front/scripts.js', __FILE__), array('jquery'),'1.0',true);
+        wp_enqueue_script('jquery-form');
     }
 
     static function activation(){
         flush_rewrite_rules();
     }
-
     static function deactivation(){
         flush_rewrite_rules();
     }
 }
-
 if(class_exists('kosProperty')){
 
     $kosproperty = new kosProperty();
